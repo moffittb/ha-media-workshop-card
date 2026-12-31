@@ -1,0 +1,22 @@
+name: Validate dashboard card
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  resource:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: node --input-type=module --check < media-workshop-card.js
+      - run: node -e "const f=require('./hacs.json').filename; if(f!=='media-workshop-card.js') process.exit(1)"
+  marketplace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main 2026-06-08
+        with:
+          comment: "false"
+          category: plugin
