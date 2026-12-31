@@ -4,6 +4,8 @@ Development preview 0.1.0-beta.1 for Home Assistant dashboards. This optional
 card needs the native Media Workshop companion and a separately installed
 Media Workshop application. It contains no downloader or independent login.
 
+![Media Workshop card showing a synthetic transfer at 62.5% with three pending jobs](preview.png)
+
 ## Compatibility
 
 - Home Assistant 2026.12.3 test baseline. Use a modern browser with container queries.
